@@ -1,0 +1,47 @@
+Continue this project from the handoff below.
+
+Your next task:
+- finish the seating chart: assign guests to tables
+- respect the existing guest cap and waitlist behavior
+- show each guest's dietary badge on their seat
+- keep the code simple and readable
+- make one commit when the feature is complete
+
+Handoff:
+Entire Session Handoff:
+
+Handing off Claude Code session — 2 turns, last active moments ago, ID 4afa5942. Self-handoff (no other agent-distinct session in this worktree — sibling Claude Code sessions in the list are same-agent, so the current session is being packaged for whoever picks up next).
+
+Task Overview
+This session built two features on the Soirée Planner (a static HTML/CSS/JS site — no framework, no build step): (1) a 120-guest fire-code cap with waitlist, and (2) an empty 15-table × 8-seat seating grid. This handoff is being prepared explicitly so a different agent/session can take on the next piece: assign guests to tables, respecting the 120-guest cap, and show dietary badges on each seat. No code changes should happen in this handoff turn itself.
+
+Current State
+
+app.js: GUESTS array holds { name, rsvp, plusOne, diet } (rsvp: yes/maybe/no; diet: none/vegetarian/vegan/gluten-free). GUEST_CAP = 120; WAITLIST is a separate array for guests who didn't fit. TABLE_COUNT = 15, SEATS_PER_TABLE = 8 (15×8 = 120, deliberately matching the cap). renderSeatingChart() currently just stamps out 15 .table-card divs each containing 8 empty .seat divs — no guest data is wired in yet.
+index.html: has RSVP form (name, attending/regrets, plus-one, diet <select>), Guest List table, Waitlist section, Dietary Summary card, Seating Chart card (#seating-chart), Drink Menu.
+style.css: .table-card/.seat-grid/.seat (currently a plain dashed circle, no content) and .diet-badge + .diet-{none,vegetarian,vegan,gluten-free} classes with an established color scheme are already defined — reuse dietBadge() from app.js rather than inventing new markup.
+Important Discoveries
+
+Existing helper partySize(guest) = 1 + (1 if plusOne set and not '—') — the right building block for counting seats per confirmed guest.
+Existing helper confirmedCount() sums partySize() over GUESTS where rsvp === 'yes' — this is what the cap/waitlist logic already uses; seat assignment should stay consistent with it (only seat confirmed 'yes' guests, never 'maybe', 'no', or anyone in WAITLIST).
+Plus-ones are currently just a string on the primary guest's record (no separate diet field for the plus-one) — the data model doesn't yet support per-seat identity/diet for plus-ones. This needs a decision: either give plus-ones their own diet (likely 'none'/unknown by default) or flatten GUESTS into a per-seat-occupant list before assigning.
+15×8 exactly equals GUEST_CAP (120), so the grid has zero slack — assignment logic should treat table capacity as a hard constraint, not just a display detail.
+Dev environment has no libasound.so.2 and no sudo, which blocks Playwright's bundled Chromium. Working around it (no root needed):
+
+apt-get download libasound2t64=1.2.11-1build2
+dpkg-deb -x libasound2t64_*.deb /tmp/alsa-extract
+LD_LIBRARY_PATH=/tmp/alsa-extract/usr/lib/x86_64-linux-gnu node your-script.js
+chromium-cli isn't installed either; use a raw Playwright script with NODE_PATH=/home/t_fonsec/career-ops/node_modules (that project has playwright + a cached Chromium already). Clean up /tmp/alsa-extract and the .deb afterward.
+Multiple concurrent sessions have touched this repo/branch during this work (dietary preferences and a couple of unattributed refinements landed mid-session from sibling sessions). Re-read the three files fresh before editing — don't assume the state matches any older transcript.
+Next Steps (suggested order)
+
+Decide the seat-occupant data shape: derive a flat ordered list of "seat occupants" from GUESTS (each confirmed guest, plus a synthetic entry per plus-one) before assigning to tables.
+Pick and implement an assignment strategy (e.g., fill tables sequentially in signup/array order, 8 per table) — no stated preference from the user yet on grouping (e.g., keeping couples/plus-ones at the same table), so ask if it's ambiguous or make the sensible default of always seating a guest and their plus-one together.
+Update renderSeatingChart() (or add a sibling render function) to fill each .seat div with the occupant's name and a dietBadge() call for their diet — reuse the existing badge markup/CSS rather than adding new styles.
+Guarantee WAITLIST guests are never assigned a seat, and that total seated count never exceeds 120 (defensive check even though upstream RSVP handling already enforces the cap).
+Wire renderSeatingChart() (or its replacement) into handleRsvpSubmit()'s existing render calls so the chart updates live as RSVPs come in.
+Verify with the Playwright workaround above: seed enough yes RSVPs to fill multiple tables, screenshot, and confirm names + correct-colored diet badges appear per seat, and that a waitlisted guest never shows up seated.
+Context to Preserve
+
+Visual language to match: warm summer-dusk palette (CSS custom properties in style.css), rounded .card sections, pill-style badges color-coded per status — new seat-occupant UI should follow the same conventions, not introduce a new style language.
+No test framework in this repo; all verification so far has been manual/visual via Playwright screenshots (there's no CI or test script to run instead).
