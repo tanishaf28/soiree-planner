@@ -1,0 +1,106 @@
+{
+  "cli_version": "0.8.42",
+  "checkpoint_id": "1e6bba01a913",
+  "session_id": "9ad6d2a8-87c7-4f6a-b47b-394b8edf2f45",
+  "strategy": "manual-commit",
+  "created_at": "2026-07-15T22:11:32.555514775Z",
+  "branch": "master",
+  "checkpoints_count": 6,
+  "save_step_count": 1,
+  "files_touched": [
+    "app.js",
+    "index.html",
+    "style.css"
+  ],
+  "agent": "Claude Code",
+  "model": "",
+  "turn_id": "2ba3615af16d",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 36,
+    "cache_creation_tokens": 37199,
+    "cache_read_tokens": 710340,
+    "output_tokens": 9490,
+    "api_call_count": 18
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-explain-2026-07-15T22:06:03.318483594Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "explain"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "a0023ace3677",
+      "timestamp": "2026-07-15T22:06:03.318483594Z",
+      "native": {
+        "command": "/explain"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/explain",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_012JE7e9P38gWUDaAEZqvtH3",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "what-happened"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "2ba3615af16d",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 68,
+        "end": 69,
+        "entry_ids": [
+          "6f74a924-41f3-4ef1-979f-c52298aacfbc"
+        ],
+        "tool_use_id": "toolu_012JE7e9P38gWUDaAEZqvtH3"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_012JE7e9P38gWUDaAEZqvtH3"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: what-happened",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 6
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-07-15T22:11:32.537084072Z",
+    "agent_lines": 65,
+    "agent_removed": 0,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 65,
+    "total_lines_changed": 65,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0
+    }
+  ]
+}
