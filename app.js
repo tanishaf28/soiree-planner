@@ -119,16 +119,47 @@ function renderDietSummary() {
 
 // ---- Seating chart ------------------------------------------------------
 
+// Fills tables in RSVP order, keeping each guest and their plus-one at the
+// same table. A party that doesn't fit in what's left of a table spills over
+// to the next table rather than splitting the couple.
+function assignSeats() {
+  const tables = Array.from({ length: TABLE_COUNT }, () => []);
+  let tableIndex = 0;
+
+  for (const guest of GUESTS.filter(g => g.rsvp === 'yes')) {
+    const party = [{ name: guest.name, diet: guest.diet }];
+    if (guest.plusOne && guest.plusOne !== '—') {
+      party.push({ name: guest.plusOne, diet: guest.diet });
+    }
+
+    if (tables[tableIndex].length + party.length > SEATS_PER_TABLE) tableIndex++;
+    if (tableIndex >= TABLE_COUNT) break; // guest cap keeps this from happening
+
+    tables[tableIndex].push(...party);
+  }
+
+  return tables;
+}
+
 function renderSeatingChart() {
   const container = document.getElementById('seating-chart');
-  const seats = Array.from({ length: SEATS_PER_TABLE }, () => '<div class="seat"></div>').join('');
+  const tables = assignSeats();
 
-  container.innerHTML = Array.from({ length: TABLE_COUNT }, (_, i) => `
-    <div class="table-card">
-      <div class="table-label">Table ${i + 1}</div>
-      <div class="seat-grid">${seats}</div>
-    </div>
-  `).join('');
+  container.innerHTML = tables.map((occupants, i) => {
+    const seats = Array.from({ length: SEATS_PER_TABLE }, (_, seatIndex) => {
+      const occupant = occupants[seatIndex];
+      return occupant
+        ? `<div class="seat seat-filled"><span class="seat-name">${occupant.name}</span>${dietBadge(occupant.diet)}</div>`
+        : '<div class="seat"></div>';
+    }).join('');
+
+    return `
+      <div class="table-card">
+        <div class="table-label">Table ${i + 1}</div>
+        <div class="seat-grid">${seats}</div>
+      </div>
+    `;
+  }).join('');
 }
 
 // ---- Drink menu -------------------------------------------------------
@@ -205,6 +236,7 @@ function handleRsvpSubmit(event) {
   renderWaitlist();
   renderCapStatus();
   renderDietSummary();
+  renderSeatingChart();
   event.target.reset();
   nameInput.focus();
 }
