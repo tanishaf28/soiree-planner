@@ -19,6 +19,10 @@ const GUEST_CAP = 120;
 
 const WAITLIST = [];
 
+// Venue has 15 round tables, 8 seats apiece.
+const TABLE_COUNT = 15;
+const SEATS_PER_TABLE = 8;
+
 const DRINKS = [
   { night: 'Night One', name: 'Peach Sunset Spritz', desc: 'Prosecco, peach purée, and a splash of soda.', icon: '🥂' },
   { night: 'Night Two', name: 'Smoky Paloma', desc: 'Mezcal, grapefruit, lime, and a chili-salt rim.', icon: '🍹' },
@@ -113,6 +117,20 @@ function renderDietSummary() {
   `).join('');
 }
 
+// ---- Seating chart ------------------------------------------------------
+
+function renderSeatingChart() {
+  const container = document.getElementById('seating-chart');
+  const seats = Array.from({ length: SEATS_PER_TABLE }, () => '<div class="seat"></div>').join('');
+
+  container.innerHTML = Array.from({ length: TABLE_COUNT }, (_, i) => `
+    <div class="table-card">
+      <div class="table-label">Table ${i + 1}</div>
+      <div class="seat-grid">${seats}</div>
+    </div>
+  `).join('');
+}
+
 // ---- Drink menu -------------------------------------------------------
 
 function renderDrinkMenu() {
@@ -197,6 +215,7 @@ renderGuestList();
 renderWaitlist();
 renderCapStatus();
 renderDietSummary();
+renderSeatingChart();
 renderDrinkMenu();
 updateCountdown();
 setInterval(updateCountdown, 1000);
