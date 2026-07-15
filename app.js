@@ -12,6 +12,11 @@ const GUESTS = [
   { name: 'Tom Reilly', rsvp: 'maybe', plusOne: '—' },
 ];
 
+// Fire code caps attendance at this many confirmed guests (including plus-ones).
+const GUEST_CAP = 120;
+
+const WAITLIST = [];
+
 const DRINKS = [
   { night: 'Night One', name: 'Peach Sunset Spritz', desc: 'Prosecco, peach purée, and a splash of soda.', icon: '🥂' },
   { night: 'Night Two', name: 'Smoky Paloma', desc: 'Mezcal, grapefruit, lime, and a chili-salt rim.', icon: '🍹' },
@@ -25,9 +30,49 @@ function rsvpBadge(rsvp) {
   return `<span class="rsvp-badge rsvp-${rsvp}">${labels[rsvp] ?? rsvp}</span>`;
 }
 
+// A confirmed "yes" guest takes 1 spot, plus 1 more if they're bringing a plus-one.
+function partySize(guest) {
+  return 1 + (guest.plusOne && guest.plusOne !== '—' ? 1 : 0);
+}
+
+function confirmedCount() {
+  return GUESTS
+    .filter(guest => guest.rsvp === 'yes')
+    .reduce((total, guest) => total + partySize(guest), 0);
+}
+
+function spotsRemaining() {
+  return Math.max(0, GUEST_CAP - confirmedCount());
+}
+
 function renderGuestList() {
   const tbody = document.getElementById('guest-list');
   tbody.innerHTML = GUESTS.map(guest => `
+    <tr>
+      <td>${guest.name}</td>
+      <td>${rsvpBadge(guest.rsvp)}</td>
+      <td>${guest.plusOne}</td>
+    </tr>
+  `).join('');
+}
+
+function renderCapStatus() {
+  const el = document.getElementById('cap-status');
+  const remaining = spotsRemaining();
+  el.textContent = remaining > 0
+    ? `${remaining} of ${GUEST_CAP} spots remaining.`
+    : `Fire code limit reached — new RSVPs join the waitlist.`;
+}
+
+function renderWaitlist() {
+  const tbody = document.getElementById('waitlist');
+
+  if (WAITLIST.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="3" class="empty-state">No one's waitlisted — yet!</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = WAITLIST.map(guest => `
     <tr>
       <td>${guest.name}</td>
       <td>${rsvpBadge(guest.rsvp)}</td>
@@ -84,18 +129,29 @@ function handleRsvpSubmit(event) {
 
   const nameInput = document.getElementById('rsvp-name');
   const plusOneInput = document.getElementById('rsvp-plus-one');
+  const feedback = document.getElementById('rsvp-feedback');
   const rsvp = document.querySelector('input[name="rsvp-attending"]:checked').value;
 
   const name = nameInput.value.trim();
   if (!name) return;
 
-  GUESTS.push({
+  const guest = {
     name,
     rsvp,
     plusOne: plusOneInput.value.trim() || '—',
-  });
+  };
+
+  if (rsvp === 'yes' && partySize(guest) > spotsRemaining()) {
+    WAITLIST.push(guest);
+    feedback.textContent = `${name}, the guest list is full — you've been added to the waitlist.`;
+  } else {
+    GUESTS.push(guest);
+    feedback.textContent = '';
+  }
 
   renderGuestList();
+  renderWaitlist();
+  renderCapStatus();
   event.target.reset();
   nameInput.focus();
 }
@@ -103,6 +159,8 @@ function handleRsvpSubmit(event) {
 // ---- Init ---------------------------------------------------------------
 
 renderGuestList();
+renderWaitlist();
+renderCapStatus();
 renderDrinkMenu();
 updateCountdown();
 setInterval(updateCountdown, 1000);

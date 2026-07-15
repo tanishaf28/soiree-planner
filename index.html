@@ -31,6 +31,7 @@
     <!-- Guest list -->
     <section class="card">
       <h2>Guest List</h2>
+      <p id="cap-status" class="cap-status"></p>
 
       <form id="rsvp-form" class="rsvp-form">
         <input type="text" id="rsvp-name" placeholder="Your name" required>
@@ -44,6 +45,7 @@
 
         <button type="submit">RSVP</button>
       </form>
+      <p id="rsvp-feedback" class="rsvp-feedback" role="status"></p>
 
       <table class="guest-table">
         <thead>
@@ -54,6 +56,21 @@
           </tr>
         </thead>
         <tbody id="guest-list"></tbody>
+      </table>
+    </section>
+
+    <!-- Waitlist -->
+    <section class="card">
+      <h2>Waitlist <span class="tag">In Signup Order</span></h2>
+      <table class="guest-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>RSVP</th>
+            <th>Plus-One</th>
+          </tr>
+        </thead>
+        <tbody id="waitlist"></tbody>
       </table>
     </section>
 

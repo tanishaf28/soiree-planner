@@ -148,6 +148,29 @@ main {
   font-style: italic;
 }
 
+/* Guest cap status */
+.cap-status {
+  margin: -0.25rem 0 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sky-mid);
+}
+
+.rsvp-feedback {
+  margin: -0.75rem 0 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--sky-low);
+  min-height: 1.1em;
+}
+
+.empty-state {
+  text-align: center;
+  font-style: italic;
+  color: #6b5344;
+  opacity: 0.8;
+}
+
 /* RSVP form */
 .rsvp-form {
   display: flex;
