@@ -1,0 +1,5 @@
+Start a seating chart for the Soirée Planner.
+
+Add a seating view with 15 tables of 8 seats each, rendered as a
+simple grid. For now just show the tables with empty seats — don't
+build guest assignment yet, that comes later.
