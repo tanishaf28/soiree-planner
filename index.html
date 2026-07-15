@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soirée Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="string-lights" aria-hidden="true"></div>
+
+  <header class="hero">
+    <p class="eyebrow">A Three-Night Summer Soirée</p>
+    <h1>🌅 Soirée Planner</h1>
+    <p class="subtitle">Golden hour, good drinks, good company.</p>
+  </header>
+
+  <main>
+    <!-- Countdown to golden hour -->
+    <section class="card countdown-card">
+      <h2>Countdown to Golden Hour <span class="tag">Opening Night</span></h2>
+      <div id="countdown" class="countdown">
+        <div class="time-box"><span id="cd-hours">--</span><label>hours</label></div>
+        <div class="time-box"><span id="cd-minutes">--</span><label>minutes</label></div>
+        <div class="time-box"><span id="cd-seconds">--</span><label>seconds</label></div>
+      </div>
+      <p id="countdown-message" class="countdown-message"></p>
+    </section>
+
+    <!-- Guest list -->
+    <section class="card">
+      <h2>Guest List</h2>
+      <table class="guest-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>RSVP</th>
+            <th>Plus-One</th>
+          </tr>
+        </thead>
+        <tbody id="guest-list"></tbody>
+      </table>
+    </section>
+
+    <!-- Signature drink menu -->
+    <section class="card">
+      <h2>Signature Drink Menu</h2>
+      <div id="drink-menu" class="drink-menu"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>See you when the sky turns gold. ✨</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
