@@ -31,6 +31,20 @@
     <!-- Guest list -->
     <section class="card">
       <h2>Guest List</h2>
+
+      <form id="rsvp-form" class="rsvp-form">
+        <input type="text" id="rsvp-name" placeholder="Your name" required>
+
+        <div class="rsvp-choice">
+          <label><input type="radio" name="rsvp-attending" value="yes" checked> Attending</label>
+          <label><input type="radio" name="rsvp-attending" value="no"> Regrets</label>
+        </div>
+
+        <input type="text" id="rsvp-plus-one" placeholder="Plus-one (optional)">
+
+        <button type="submit">RSVP</button>
+      </form>
+
       <table class="guest-table">
         <thead>
           <tr>

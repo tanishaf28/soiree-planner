@@ -77,9 +77,33 @@ function updateCountdown() {
   message.textContent = 'Until the sky turns gold on opening night.';
 }
 
+// ---- RSVP form --------------------------------------------------------
+
+function handleRsvpSubmit(event) {
+  event.preventDefault();
+
+  const nameInput = document.getElementById('rsvp-name');
+  const plusOneInput = document.getElementById('rsvp-plus-one');
+  const rsvp = document.querySelector('input[name="rsvp-attending"]:checked').value;
+
+  const name = nameInput.value.trim();
+  if (!name) return;
+
+  GUESTS.push({
+    name,
+    rsvp,
+    plusOne: plusOneInput.value.trim() || '—',
+  });
+
+  renderGuestList();
+  event.target.reset();
+  nameInput.focus();
+}
+
 // ---- Init ---------------------------------------------------------------
 
 renderGuestList();
 renderDrinkMenu();
 updateCountdown();
 setInterval(updateCountdown, 1000);
+document.getElementById('rsvp-form').addEventListener('submit', handleRsvpSubmit);
