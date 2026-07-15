@@ -182,7 +182,8 @@ main {
   border-bottom: 1px solid rgba(123, 45, 94, 0.15);
 }
 
-.rsvp-form input[type="text"] {
+.rsvp-form input[type="text"],
+.rsvp-form select {
   flex: 1 1 160px;
   padding: 0.5rem 0.75rem;
   border: 1px solid rgba(123, 45, 94, 0.3);
@@ -260,6 +261,71 @@ main {
   background: #f4d4d4;
   color: #8a2020;
 }
+
+.diet-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.diet-none {
+  background: #e5ded2;
+  color: #6b5344;
+}
+
+.diet-vegetarian {
+  background: #cfead1;
+  color: #1f6b3a;
+}
+
+.diet-vegan {
+  background: #b8e0d2;
+  color: #0f5c46;
+}
+
+.diet-gluten-free {
+  background: #ddd0f2;
+  color: #5b3a8a;
+}
+
+/* Dietary summary */
+.diet-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.diet-count {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.9rem 0.5rem;
+  border-radius: 12px;
+  background: rgba(123, 45, 94, 0.06);
+  border: 1px solid rgba(123, 45, 94, 0.15);
+}
+
+.diet-count-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sky-mid);
+}
+
+.diet-count-value {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: var(--ink);
+}
+
+.diet-count-none .diet-count-value { color: #6b5344; }
+.diet-count-vegetarian .diet-count-value { color: #1f6b3a; }
+.diet-count-vegan .diet-count-value { color: #0f5c46; }
+.diet-count-gluten-free .diet-count-value { color: #5b3a8a; }
 
 /* Drink menu */
 .drink-menu {

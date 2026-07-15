@@ -3,13 +3,15 @@
 // Opening night's golden hour. Adjust to match the real date/time of your soirée.
 const GOLDEN_HOUR = new Date('2026-07-18T19:45:00');
 
+const DIETS = ['none', 'vegetarian', 'vegan', 'gluten-free'];
+
 const GUESTS = [
-  { name: 'Priya Nair', rsvp: 'yes', plusOne: 'Dev Nair' },
-  { name: 'Marcus Lee', rsvp: 'yes', plusOne: '—' },
-  { name: 'Sofia Alvarez', rsvp: 'maybe', plusOne: 'TBD' },
-  { name: 'Jordan Blake', rsvp: 'yes', plusOne: 'Casey Blake' },
-  { name: 'Amara Obi', rsvp: 'no', plusOne: '—' },
-  { name: 'Tom Reilly', rsvp: 'maybe', plusOne: '—' },
+  { name: 'Priya Nair', rsvp: 'yes', plusOne: 'Dev Nair', diet: 'vegetarian' },
+  { name: 'Marcus Lee', rsvp: 'yes', plusOne: '—', diet: 'none' },
+  { name: 'Sofia Alvarez', rsvp: 'maybe', plusOne: 'TBD', diet: 'gluten-free' },
+  { name: 'Jordan Blake', rsvp: 'yes', plusOne: 'Casey Blake', diet: 'vegan' },
+  { name: 'Amara Obi', rsvp: 'no', plusOne: '—', diet: 'none' },
+  { name: 'Tom Reilly', rsvp: 'maybe', plusOne: '—', diet: 'gluten-free' },
 ];
 
 // Fire code caps attendance at this many confirmed guests (including plus-ones).
@@ -28,6 +30,11 @@ const DRINKS = [
 function rsvpBadge(rsvp) {
   const labels = { yes: 'Yes', maybe: 'Maybe', no: 'No' };
   return `<span class="rsvp-badge rsvp-${rsvp}">${labels[rsvp] ?? rsvp}</span>`;
+}
+
+function dietBadge(diet) {
+  const labels = { none: 'None', vegetarian: 'Vegetarian', vegan: 'Vegan', 'gluten-free': 'Gluten-Free' };
+  return `<span class="diet-badge diet-${diet}">${labels[diet] ?? diet}</span>`;
 }
 
 // A confirmed "yes" guest takes 1 spot, plus 1 more if they're bringing a plus-one.
@@ -52,6 +59,7 @@ function renderGuestList() {
       <td>${guest.name}</td>
       <td>${rsvpBadge(guest.rsvp)}</td>
       <td>${guest.plusOne}</td>
+      <td>${dietBadge(guest.diet)}</td>
     </tr>
   `).join('');
 }
@@ -68,7 +76,7 @@ function renderWaitlist() {
   const tbody = document.getElementById('waitlist');
 
   if (WAITLIST.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="3" class="empty-state">No one's waitlisted — yet!</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="4" class="empty-state">No one's waitlisted — yet!</td></tr>`;
     return;
   }
 
@@ -77,7 +85,31 @@ function renderWaitlist() {
       <td>${guest.name}</td>
       <td>${rsvpBadge(guest.rsvp)}</td>
       <td>${guest.plusOne}</td>
+      <td>${dietBadge(guest.diet)}</td>
     </tr>
+  `).join('');
+}
+
+// ---- Dietary summary ---------------------------------------------------
+
+function dietCounts() {
+  const counts = { none: 0, vegetarian: 0, vegan: 0, 'gluten-free': 0 };
+  GUESTS
+    .filter(guest => guest.rsvp === 'yes')
+    .forEach(guest => { counts[guest.diet] = (counts[guest.diet] ?? 0) + 1; });
+  return counts;
+}
+
+function renderDietSummary() {
+  const container = document.getElementById('diet-summary');
+  const counts = dietCounts();
+  const labels = { none: 'None', vegetarian: 'Vegetarian', vegan: 'Vegan', 'gluten-free': 'Gluten-Free' };
+
+  container.innerHTML = DIETS.map(diet => `
+    <div class="diet-count diet-count-${diet}">
+      <span class="diet-count-label">${labels[diet]}</span>
+      <span class="diet-count-value">${counts[diet]}</span>
+    </div>
   `).join('');
 }
 
@@ -129,6 +161,7 @@ function handleRsvpSubmit(event) {
 
   const nameInput = document.getElementById('rsvp-name');
   const plusOneInput = document.getElementById('rsvp-plus-one');
+  const dietInput = document.getElementById('rsvp-diet');
   const feedback = document.getElementById('rsvp-feedback');
   const rsvp = document.querySelector('input[name="rsvp-attending"]:checked').value;
 
@@ -139,6 +172,7 @@ function handleRsvpSubmit(event) {
     name,
     rsvp,
     plusOne: plusOneInput.value.trim() || '—',
+    diet: dietInput.value,
   };
 
   if (rsvp === 'yes' && partySize(guest) > spotsRemaining()) {
@@ -152,6 +186,7 @@ function handleRsvpSubmit(event) {
   renderGuestList();
   renderWaitlist();
   renderCapStatus();
+  renderDietSummary();
   event.target.reset();
   nameInput.focus();
 }
@@ -161,6 +196,7 @@ function handleRsvpSubmit(event) {
 renderGuestList();
 renderWaitlist();
 renderCapStatus();
+renderDietSummary();
 renderDrinkMenu();
 updateCountdown();
 setInterval(updateCountdown, 1000);

@@ -43,6 +43,13 @@
 
         <input type="text" id="rsvp-plus-one" placeholder="Plus-one (optional)">
 
+        <select id="rsvp-diet">
+          <option value="none">No dietary restriction</option>
+          <option value="vegetarian">Vegetarian</option>
+          <option value="vegan">Vegan</option>
+          <option value="gluten-free">Gluten-free</option>
+        </select>
+
         <button type="submit">RSVP</button>
       </form>
       <p id="rsvp-feedback" class="rsvp-feedback" role="status"></p>
@@ -53,6 +60,7 @@
             <th>Name</th>
             <th>RSVP</th>
             <th>Plus-One</th>
+            <th>Diet</th>
           </tr>
         </thead>
         <tbody id="guest-list"></tbody>
@@ -68,10 +76,17 @@
             <th>Name</th>
             <th>RSVP</th>
             <th>Plus-One</th>
+            <th>Diet</th>
           </tr>
         </thead>
         <tbody id="waitlist"></tbody>
       </table>
+    </section>
+
+    <!-- Dietary summary for the caterer -->
+    <section class="card">
+      <h2>Dietary Summary <span class="tag">For the Caterer</span></h2>
+      <div id="diet-summary" class="diet-summary"></div>
     </section>
 
     <!-- Signature drink menu -->
