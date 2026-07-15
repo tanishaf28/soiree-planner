@@ -1,0 +1,5 @@
+<ide_opened_file>The user opened the file /home/t_fonsec/soiree-planner/.claude/settings.json in the IDE. This may or may not be related to the current task.</ide_opened_file>
+Add an RSVP form to the Soirée Planner.
+
+Guests enter their name, choose attending or regrets, and can add a
+plus-one. Submitted RSVPs appear in the guest list immediately.
